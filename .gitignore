@@ -1,3 +1,25 @@
+#datasets
+
+data_chengdu/
+train/
+*.npy
+
+data_chengdu/
+valid/
+*.npy
+
+datasets/
+train/
+*.npy
+
+datasets/
+valid/
+*.npy
+
+#outputs
+
+outputs/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
