@@ -1,0 +1,45 @@
+# Training config with dynamic sensor mask generation
+seed: 42
+precision: fp32
+
+data:
+  train_dir: kyl/tcfm/datasets/train
+  val_dir: kyl/tcfm/datasets/val
+  image_size: 64
+  target_channels: 1
+  sparse_channels: 1
+  sensor_mask_channels: 1
+  batch_size: 8
+  num_workers: 2
+  
+  # Dynamic mask parameters
+  road_mask_path: kyl/tcfm/outputs/road_union_thresh1e-3/road_count.npy
+  mask_ratio: 0.65
+  dynamic_mask: true  # Generate new random masks each epoch (prevents overfitting)
+  val_dynamic_mask: false  # Use fixed masks for validation reproducibility
+  dilate_block: 1  # Single-pixel sensors (no dilation)
+
+model:
+  base_channels: 64
+  channel_mults: [1, 2, 4]
+  time_emb_dim: 128
+  use_control_injection: true
+  use_topology_guidance: true  # Enable GNN-based topology guidance
+
+optim:
+  lr: 2.0e-4
+  weight_decay: 1.0e-5
+  betas: [0.9, 0.999]
+  epochs: 200
+  grad_clip_norm: 1.0
+  lr_step: 50  # 每50个epoch衰减，适配200个epoch的训练
+  lr_gamma: 0.5
+
+flow:
+  ode_steps: 50
+
+logging:
+  log_every: 50
+  save_every: 10
+
+output_dir: kyl/tcfm/outputs/dynamic_mask_run
